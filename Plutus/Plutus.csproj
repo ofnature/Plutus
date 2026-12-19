@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>Plutus</AssemblyName>
+    <RootNamespace>Plutus</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>0.1.0.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+  </PropertyGroup>
+
+  <!-- Same Dalamud lib resolution as SealBreaker: dev/ if present, else the versioned folder. Override with -p:DalamudLibPath=... -->
+  <PropertyGroup>
+    <DalamudHooksRoot>$(AppData)\XIVLauncher\addon\Hooks\</DalamudHooksRoot>
+    <DalamudLibPath Condition="'$(DalamudLibPath)' != '' and !HasTrailingSlash('$(DalamudLibPath)')">$(DalamudLibPath)\</DalamudLibPath>
+    <DalamudLibPath Condition="'$(DalamudLibPath)' == '' and Exists('$(DalamudHooksRoot)dev\Dalamud.dll')">$(DalamudHooksRoot)dev\</DalamudLibPath>
+    <DalamudLibPath Condition="'$(DalamudLibPath)' == ''">$(DalamudHooksRoot)15.0.2.0\</DalamudLibPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Plutus.Tests" />
+  </ItemGroup>
+
+  <!-- Release builds: bin\Release\net10.0-windows\Plutus\latest.zip + manifest (the version the Dalamud.NET.Sdk 15.0.0 uses).
+       Plain Microsoft.NET.Sdk kept on purpose: the output stays in bin\Debug\net10.0-windows\, where the dev plugin entry points. -->
+  <ItemGroup>
+    <PackageReference Include="DalamudPackager" Version="15.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Plutus.json" CopyToOutputDirectory="Always" />
+    <!-- The licence travels with every build. -->
+    <None Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <!-- GPL-3.0 data from LuminaSupplemental: see Data\README.md -->
+    <EmbeddedResource Include="Data\*.csv" LogicalName="Plutus.Data.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Dalamud"><HintPath>$(DalamudLibPath)Dalamud.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Dalamud.Bindings.ImGui"><HintPath>$(DalamudLibPath)Dalamud.Bindings.ImGui.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Dalamud.Bindings.ImPlot"><HintPath>$(DalamudLibPath)Dalamud.Bindings.ImPlot.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FFXIVClientStructs"><HintPath>$(DalamudLibPath)FFXIVClientStructs.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="InteropGenerator.Runtime"><HintPath>$(DalamudLibPath)InteropGenerator.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Lumina"><HintPath>$(DalamudLibPath)Lumina.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Lumina.Excel"><HintPath>$(DalamudLibPath)Lumina.Excel.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

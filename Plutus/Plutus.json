@@ -1,0 +1,26 @@
+{
+  "Author": "ofnature",
+  "Name": "Plutus",
+  "InternalName": "Plutus",
+  "Punchline": "Retainer market tracker: undercut and sale alerts, a price panel at the bell, item info and search.",
+  "Description": "Tracks every retainer listing and sale across your characters and checks them against Universalis on your home world: undercut alerts in chat, a price panel beside the game's sell dialog (Split / Median / Undercut, never below twice the vendor price, never below your own other retainers), and item tooltips showing what you own and where. Also: an item window (sources, drops, shops, quest rewards, what it is used in), a market board you can open from anywhere, item search with filters, gear compare, and an edge-tab dock. NQ and HQ are always priced separately. Nothing is listed without your click. Shares fleet listings with your other clients through Daedalus when it is loaded.",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "RepoUrl": "https://github.com/ofnature/Plutus",
+  "IconUrl": "https://raw.githubusercontent.com/ofnature/Plutus/main/images/icon.png",
+  "Tags": [
+    "market",
+    "retainer",
+    "gil",
+    "universalis",
+    "undercut",
+    "items"
+  ],
+  "CategoryTags": [
+    "utility"
+  ],
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": true,
+  "LoadPriority": 0
+}

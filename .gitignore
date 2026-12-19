@@ -1,0 +1,25 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+.idea/
+*.DotSettings.user
+
+# Internal stays local (operator's rule 2026-12-18): only what other people need is published —
+# the README, the changelog, the licence and the third-party data notice (Plutus/Data/README.md).
+# Working notes, plans, write-ups, Claude's notes and tool folders are never pushed.
+*.md
+!/README.md
+!/CHANGELOG.md
+!/Plutus/Data/README.md
+*.txt
+*.jsonl
+*.log
+docs/
+notes/
+.claude/
+.cursor/
+.vscode/
+# Mockup sources for the README pictures: only the rendered PNGs are published.
+images/mockups/
