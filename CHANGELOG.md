@@ -1,6 +1,10 @@
 # Changelog
 
 <!-- LATEST-START -->
+## v0.1.1
+
+- Fixed: right after login your own character could show as a number in Listings, with no home world. That also left your own listings out of the undercut check and kept them from being shared over the LAN. The name and world are now filled in as soon as the game has them
+
 ## v0.1.0 — first public release
 
 - Listings: every character's retainer listings with your price, the cheapest other seller (and how old that price is), your fleet's lowest, the median sale and a status (OK / UNDERCUT / FLEET-HOLDS / STALE)

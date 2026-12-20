@@ -93,20 +93,32 @@ internal sealed class RetainerProbe : IDisposable
     private void EnsureLoaded()
     {
         var cid = GameContext.ContentId;
-        if (cid == 0 || cid == _loadedFor)
+        if (cid == 0)
             return;
 
-        Listings = JsonStore.Load<CharacterListings>(ListingsPath(cid));
+        if (cid != _loadedFor)
+        {
+            Listings = JsonStore.Load<CharacterListings>(ListingsPath(cid));
 
-        // Files written before the BaseItemId fix can hold HQ rows as id + 1,000,000.
-        foreach (var row in Listings.Retainers.Values.SelectMany(r => r.Listings).Where(r => r.ItemId >= 500_000))
-            row.ItemId %= 500_000;
-        Listings.ContentId = cid;
-        Listings.Owner = GameContext.Owner;
-        Listings.HomeWorldId = GameContext.HomeWorldId;
-        Listings.HomeWorld = GameContext.HomeWorldName;
-        _loadedFor = cid;
-        _log.Add("SESSION", $"Loaded listings for {Listings.Owner} ({Listings.Retainers.Count} retainers on file)");
+            // Files written before the BaseItemId fix can hold HQ rows as id + 1,000,000.
+            foreach (var row in Listings.Retainers.Values.SelectMany(r => r.Listings).Where(r => r.ItemId >= 500_000))
+                row.ItemId %= 500_000;
+            Listings.ContentId = cid;
+            _loadedFor = cid;
+            _log.Add("SESSION", $"Loaded listings for {cid} ({Listings.Retainers.Count} retainers on file)");
+        }
+
+        // At login the content id can come before the player object (and so the name and home world):
+        // never stamp them empty, fill them in once they are there.
+        var owner = GameContext.Owner;
+        if (owner.Length > 0 && (owner != Listings.Owner || Listings.HomeWorldId == 0))
+        {
+            Listings.Owner = owner;
+            Listings.HomeWorldId = GameContext.HomeWorldId;
+            Listings.HomeWorld = GameContext.HomeWorldName;
+            SaveListings();
+            _log.Add("SESSION", $"Listings owner {owner}");
+        }
     }
 
     public void SaveListings()

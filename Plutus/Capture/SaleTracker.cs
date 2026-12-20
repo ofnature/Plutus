@@ -41,12 +41,17 @@ internal sealed partial class SaleTracker : IDisposable
     private void EnsureLoaded()
     {
         var cid = GameContext.ContentId;
-        if (cid == 0 || cid == _loadedFor)
+        if (cid == 0)
             return;
-        Sales = JsonStore.Load<CharacterSales>(SalesPath(cid));
-        Sales.ContentId = cid;
-        Sales.Owner = GameContext.Owner;
-        _loadedFor = cid;
+        if (cid != _loadedFor)
+        {
+            Sales = JsonStore.Load<CharacterSales>(SalesPath(cid));
+            Sales.ContentId = cid;
+            _loadedFor = cid;
+        }
+        // The name can come after the content id at login: never stamp it empty.
+        if (GameContext.Owner is { Length: > 0 } owner)
+            Sales.Owner = owner;
     }
 
     /// <summary>This character's sales (loads the file if no sale has been seen this session); empty for anyone else.</summary>

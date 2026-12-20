@@ -9,7 +9,7 @@ public class ItemLocationsTests
     private const uint Marble = 5118;
     private static readonly DateTime Now = new(2026, 10, 25, 12, 0, 0, DateTimeKind.Utc);
 
-    private static CharacterInventory Main() => new()
+    private static CharacterInventory MainCharacter() => new()
     {
         ContentId = 1,
         Owner = "Main Character@Maduin",
@@ -43,7 +43,7 @@ public class ItemLocationsTests
     [Fact]
     public void Lists_bags_then_retainer_bags_then_listings_with_prices()
     {
-        var lines = ItemLocations.Format(ItemLocations.Find(Marble, [Main()], [MainListings()]), Now);
+        var lines = ItemLocations.Format(ItemLocations.Find(Marble, [MainCharacter()], [MainListings()]), Now);
 
         Assert.Equal(
         [
@@ -69,7 +69,7 @@ public class ItemLocationsTests
             Retainers = { [30] = new RetainerSnapshot { RetainerName = "Zed", CapturedUtc = Now, Listings = { new ListingRow { ItemId = Marble, Quantity = 2, UnitPrice = 55 } } } },
         };
 
-        var lines = ItemLocations.Format(ItemLocations.Find(Marble, [Main(), alt], [MainListings(), third]), Now);
+        var lines = ItemLocations.Format(ItemLocations.Find(Marble, [MainCharacter(), alt], [MainListings(), third]), Now);
 
         Assert.Contains("Alt Two · Bags · 4 HQ · 5h ago", lines);
         Assert.Equal("Third One · Zed · market · 2 @ 55", lines[^1]);
@@ -79,7 +79,7 @@ public class ItemLocationsTests
     [Fact]
     public void Armoury_saddlebag_and_shared_fc_chest_shown_once()
     {
-        var main = Main();
+        var main = MainCharacter();
         main.Armoury.Items[Marble] = new ItemCount(0, 1);
         main.Armoury.SeenUtc = Now;
         main.Saddlebag.Items[Marble] = new ItemCount(3, 0);
@@ -122,12 +122,12 @@ public class ItemLocationsTests
 
     [Fact]
     public void Nothing_owned_means_no_lines() =>
-        Assert.Empty(ItemLocations.Format(ItemLocations.Find(12345, [Main()], [MainListings()]), Now));
+        Assert.Empty(ItemLocations.Format(ItemLocations.Find(12345, [MainCharacter()], [MainListings()]), Now));
 
     [Fact]
     public void Inventory_file_round_trips_through_json()
     {
-        var json = System.Text.Json.JsonSerializer.Serialize(Main());
+        var json = System.Text.Json.JsonSerializer.Serialize(MainCharacter());
         var back = System.Text.Json.JsonSerializer.Deserialize<CharacterInventory>(json)!;
         Assert.Equal(new ItemCount(5, 2), back.Retainers[10].Items[Marble]);
     }
