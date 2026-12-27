@@ -95,6 +95,10 @@ Right-click gear → **Compare**: what you're wearing in that slot, beside up to
 
 One window with a section list — Listings, Market Board, Item Search, Settings, Debug — in a dark green and pale gold theme. **Minimize to tab** turns it into a small tab on the edge of the screen that opens on hover; it shares the screen edge with the other plugins of the family that have one.
 
+## Works with Charon
+
+[Charon](https://github.com/ofnature/Charon) can list the cheapest gear that gets a retainer a bigger venture haul, and asks Plutus what each piece costs on your home world. Click a price in Charon's list to open that item here. Any plugin can ask the same way: `Plutus.GetPricesJson(uint[] itemIds)` returns the cheapest listings per quality.
+
 ## Commands
 
 | Command | What it does |

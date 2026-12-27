@@ -1,6 +1,10 @@
 # Changelog
 
 <!-- LATEST-START -->
+## v0.1.2
+
+- Other plugins can ask Plutus for home-world prices: the cheapest NQ and HQ listings per item. Charon uses it to price the gear it suggests for your retainers
+
 ## v0.1.1
 
 - Fixed: right after login your own character could show as a number in Listings, with no home world. That also left your own listings out of the undercut check and kept them from being shared over the LAN. The name and world are now filled in as soon as the game has them
