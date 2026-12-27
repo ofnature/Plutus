@@ -40,6 +40,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly ItemSearchPanel _items;
     private readonly ItemInfoMenu _itemMenu;
     private readonly SellPanel _sellPanel;
+    private readonly Ipc.PriceGate _priceGate;
 
     public Plugin(IDalamudPluginInterface pluginInterface)
     {
@@ -94,6 +95,7 @@ public sealed class Plugin : IDalamudPlugin
         _itemMenu = new ItemInfoMenu(ShowItem, ShowMarket);
         _sellPanel = new SellPanel(this);
         _windows.AddWindow(_sellPanel);
+        _priceGate = new Ipc.PriceGate(pluginInterface);
 
         Service.CommandManager.AddHandler(Command, new CommandInfo(OnCommand)
         {
@@ -201,6 +203,7 @@ public sealed class Plugin : IDalamudPlugin
         _windows.RemoveAllWindows();
         _dockLayout.Dispose();
         _itemMenu.Dispose();
+        _priceGate.Dispose();
 
         Undercut.Dispose();
         Fleet.Dispose();
